@@ -30,9 +30,9 @@ def check_entry(text: str) -> None:
         raise ValueError(f"entry must be 1-160 characters, got {len(text)}")
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
-    for ch in text:
-        if ord(ch) < 0x20 and ch not in ("\t",):
-            raise ValueError(f"entry contains control character U+{ord(ch):04X}")
+    if any(ord(ch) < 0x20 and ch != "\t" for ch in text):
+        bad = next(ch for ch in text if ord(ch) < 0x20 and ch != "\t")
+        raise ValueError(f"entry contains control character U+{ord(bad):04X}")
 
 
 def main() -> None:
